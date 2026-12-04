@@ -25,6 +25,9 @@ jobs:
           unzip -q *.zip -d extracted
           PROJECT_DIR=$(find extracted -name "settings.gradle*" -exec dirname {} \; | head -n 1)
           cd "$PROJECT_DIR"
+          printf "android.useAndroidX=true\nandroid.enableJetifier=true\n" >> gradle.properties
+          sed -i 's/compileSdk = [0-9]*/compileSdk = 34/g' app/build.gradle*
+          sed -i 's/compileSdk [0-9]*/compileSdk 34/g' app/build.gradle*
           gradle assembleDebug
 
       - name: Upload APK
