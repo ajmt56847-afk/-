@@ -11,8 +11,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Unzip v5 Project
-        run: unzip -q "*v5*.zip" -d extracted
+      - name: Unzip v6 Project
+        run: unzip -q "*v6*.zip" -d extracted
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
